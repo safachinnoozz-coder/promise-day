@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Promise Day Ponnah 💖</title>
+
+<style>
+body {
+margin: 0;
+padding: 0;
+background: linear-gradient(to bottom right, #ffdde1, #ee9ca7);
+font-family: 'Segoe UI', sans-serif;
+text-align: center;
+overflow: hidden;
+}
+
+h1 {
+margin-top: 30px;
+color: white;
+}
+
+#message {
+width: 85%;
+margin: 20px auto;
+font-size: 18px;
+color: white;
+min-height: 200px;
+}
+
+.teddy {
+font-size: 80px;
+animation: hug 2s infinite;
+}
+
+@keyframes hug {
+0% { transform: scale(1); }
+50% { transform: scale(1.1); }
+100% { transform: scale(1); }
+}
+
+button {
+padding: 10px 20px;
+font-size: 16px;
+border: none;
+border-radius: 20px;
+background: white;
+color: #ee609c;
+cursor: pointer;
+}
+
+.sparkle {
+position: fixed;
+width: 5px;
+height: 5px;
+background: white;
+border-radius: 50%;
+animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+from { transform: translateY(-10px); opacity: 1; }
+to { transform: translateY(100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Happy Promise Day, Ponnah 💖</h1>
+
+<div class="teddy">🧸✨</div>
+
+<button onclick="startEverything()">Click Here Baby 💗</button>
+
+<div id="message"></div>
+
+<audio id="bgMusic">
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+var text = "I am always making fight with youuu and everytime it's making you hurt then alsoo I am doingg but I didn't mean that to hurt youuu but I don't knoww 😭 so today as a day of promise dayyy I am promising you that I will not make fights and I will not ask things in an anger wayyy 🫠 Why I am making this promise to you because whatever happens and how much we fight alsoo you didn't leave meeee and for that you deserve this oneee... So for youuuu baby girllll I am promising 😭💗💗💗💗";
+
+var i = 0;
+
+function typeWriter() {
+if (i < text.length) {
+document.getElementById("message").innerHTML += text.charAt(i);
+i++;
+setTimeout(typeWriter, 40);
+}
+}
+
+function createSparkle() {
+var sparkle = document.createElement("div");
+sparkle.className = "sparkle";
+sparkle.style.left = Math.random() * window.innerWidth + "px";
+sparkle.style.animationDuration = (Math.random() * 3 + 2) + "s";
+document.body.appendChild(sparkle);
+
+setTimeout(function() {
+sparkle.remove();
+}, 5000);
+}
+
+function startEverything() {
+document.getElementById("bgMusic").play();
+typeWriter();
+setInterval(createSparkle, 200);
+}
+
+</script>
+
+</body>
+</html>
